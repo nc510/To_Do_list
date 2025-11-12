@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="theme-color" content="#2563EB">
+    <meta name="description" content="简单易用的待办事项应用">
+    <title>To-Do List 应用</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Capacitor 核心脚本 -->
+    <script src="https://cdn.jsdelivr.net/npm/@capacitor/core@5.0.0/dist/capacitor.js"></script>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>我的待办事项</h1>
+        </header>
+        
+        <main>
+            <div class="todo-input-section">
+                <input type="text" id="todoInput" placeholder="添加新的待办事项..." maxlength="100">
+                <button id="addButton">添加</button>
+            </div>
+            
+            <div class="filters">
+                <button id="allFilter" class="filter-btn active">全部</button>
+                <button id="activeFilter" class="filter-btn">进行中</button>
+                <button id="completedFilter" class="filter-btn">已完成</button>
+            </div>
+            
+            <ul id="todoList" class="todo-list">
+                <!-- 待办事项将通过JavaScript动态添加 -->
+                <li class="empty-message">暂无待办事项，开始添加吧！</li>
+            </ul>
+            
+            <div class="todo-footer">
+                <span id="itemCount">0 个待办事项</span>
+                <button id="clearCompleted" class="clear-btn" disabled>清除已完成</button>
+            </div>
+        </main>
+    </div>
+    
+    <script src="script.js"></script>
+    <script>
+        // 确保Capacitor正确初始化
+        if (window.Capacitor) {
+            document.addEventListener('deviceready', () => {
+                console.log('Capacitor 已准备就绪');
+            });
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,11 @@
+{
+  "appId": "com.todolist.app",
+  "appName": "Todo List",
+  "webDir": ".",
+  "bundledWebRuntime": false,
+  "plugins": {
+    "SplashScreen": {
+      "launchShowDuration": 0
+    }
+  }
+}
